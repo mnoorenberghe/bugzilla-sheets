@@ -1,7 +1,7 @@
 # Bugzilla add-on for Google Sheets
 Google Apps Script add-on that fetches data from a Bugzilla installation to populate columns.
 
-Install from https://chrome.google.com/webstore/detail/bugzilla/eapdbacofopbmmbpmcclpnncelfgkefe
+Install the [Bugzilla add-on from Google Workspace Marketplace](https://workspace.google.com/marketplace/app/bugzilla/385649671403).
 
 Develop using [clasp](https://github.com/google/clasp).
 
