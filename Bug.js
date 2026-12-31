@@ -74,22 +74,25 @@ Bug.prototype = {
     if (!prop) {
       prop = "status";
     }
-    var flags = this.getField("flags");
-    if (!flags) {
+    var flags = this.fields.flags;
+    if (!Array.isArray(flags)) {
       return undefined;
     }
     var flag = flags.filter(function(flag) {
       return flag.name == bugFlagName;
     });
-    if (flag.length) {
+    if (flag.length && typeof(flag[0][prop]) !== "undefined") {
       return flag[0][prop];
     }
+    // A fetched flags array with no matching value is authoritative.
+    // Clear stale cells; an unavailable array (e.g. a secure bug) is different.
+    return "";
   },
   
   getQEVerify: function() {
     var re = /\[qa([-+?])\]/i;
     var flag = this.getFlag("qe-verify");
-    if (typeof(flag) !== "undefined") {
+    if (flag) {
       return flag;
     }
     var qaWBMatches = this.getField("cf_qa_whiteboard").match(re);
